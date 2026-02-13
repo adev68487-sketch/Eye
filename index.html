@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Responsive 3d Model Accordions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<script src="https://kit.fontawesome.com/ddff61d36a.js" crossorigin="anonymous"></script>
+
+<script src="https://kit.webawesome.com/95f8e60354d24c65.js" crossorigin="anonymous"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+
+
+
+<link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <p class="fs-3 fw-bold text-center"><i class="fa-brands fa-unity fa-lg mt-5 me-3"></i>3D Model Accordion</p>
+<div class="hr-line mt-5 mb-5"></div>
+
+<div class="model-main-container">
+  <div class="wa-cloak">
+    <div class="wa-stack">
+      <wa-details id="details-1" class="wa-model-details" summary="Eye Anatomy" open>
+        <div class="model-bg m-0 p-0">
+          <div class="legend-top d-flex flex-wrap justify-content-center align-items-center gap-4 p-4">
+            <div class="d-flex align-items-center">
+              <i class="fa-solid fa-up-down-left-right me-2"></i>
+              <p class="fw-bolder m-0">Click and Drad to Rotate</p>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class="fa-solid fa-magnifying-glass me-2"></i>
+              <p class="fw-bolder m-0">Swipe up/down to Zoom</p>
+            </div>
+          </div>
+          <div class="model-3d-container">
+            <div class="model-3d-controls">
+              <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+                <div class="position-relative">
+                  <label class="toggle-container" aria-label="Click to start or stop model rotation">
+                    <input type="checkbox" class="toggle-checkbox" id="rotate-btn">
+                    <span class="toggle" id="auto-rotate"><i class="fa-solid fa-rotate-right fa-md" aria-label="Click to enable auto-rotation"></i></span>
+                  </label>
+                </div>
+                <div class="position-relative">
+                  <label class="toggle-container" aria-label="Click to expand or collapse model parts">
+                    <input type="checkbox" class="toggle-checkbox" id="expand-model">
+                    <span class="toggle" id="expand-model-btn"><i id="model-btn-icon" class="fa-solid fa-up-right-and-down-left-from-center fa-md" aria-label="Click to expand/collapse model"></i></span>
+                  </label>
+                </div>
+                <div class="position-relative">
+                  <label class="toggle-container">
+                    <input type="checkbox" class="toggle-checkbox" id="annotations" aria-label="Click to enable annotations">
+                    <span class="toggle" id="annotations-btn"><i class="fa-regular fa-rectangle-list fa-lg"></i></span>
+                  </label>
+                </div>
+                <button type="button" class="controls-btn" id="full-screen-btn" aria-label="Click to toggle full screen mode"><i class="fa-solid fa-expand"></i></button>
+              </div>
+            </div>
+            <canvas class="webgl d-flex w-100 h-100" id="webgl" width="800" height="500"></canvas>
+            <div id="loader" class="circle-loader">
+              <p class="fw-bold fs-4 mb-3">Loading ...</p>
+              <wa-progress-ring id="progress-ring" value="0">0%</wa-progress-ring>
+            </div>
+            <div class="annotation" id="annotation-1">
+              <div>
+                <div class="circle-marker" id="circle-marker-1">1</div>
+                <div class="annotationText" id="annotation-text-1">
+                  <p class="m-0 fw-normal text-nowrap">Blood Vessels</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-2">
+              <div>
+                <div class="circle-marker" id="circle-marker-2">2</div>
+                <div class="annotationText" id="annotation-text-2">
+                  <p class="m-0 fw-normal text-nowrap">Lacrimal Sac</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-3">
+              <div>
+                <div class="circle-marker" id="circle-marker-3">3</div>
+                <div class="annotationText" id="annotation-text-3">
+                  <p class="m-0 fw-normal text-nowrap">Lacrimal Gland</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-4">
+              <div>
+                <div class="circle-marker" id="circle-marker-4">4</div>
+                <div class="annotationText" id="annotation-text-4">
+                  <p class="m-0 fw-normal text-nowrap">Inferior oblique muscle</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-5">
+              <div>
+                <div class="circle-marker" id="circle-marker-5">5</div>
+                <div class="annotationText" id="annotation-text-5">
+                  <p class="m-0 fw-normal text-nowrap">Sclera</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-6">
+              <div>
+                <div class="circle-marker" id="circle-marker-6">6</div>
+                <div class="annotationText" id="annotation-text-6">
+                  <p class="m-0 fw-normal text-nowrap">Iris</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-7">
+              <div>
+                <div class="circle-marker" id="circle-marker-7">7</div>
+                <div class="annotationText" id="annotation-text-7">
+                  <p class="m-0 fw-normal text-nowrap">Retina</p>
+                </div>
+              </div>
+            </div>
+            <div class="annotation" id="annotation-8">
+              <div>
+                <div class="circle-marker" id="circle-marker-8">8</div>
+                <div class="annotationText" id="annotation-text-8">
+                  <p class="m-0 fw-normal text-nowrap">Optic Nerve</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </wa-details>
+    </div>
+    <wa-details id="details-2" class="wa-model-details" summary="How do we See?">
+      <p class="fw-light p-4">The eye can be considered as a living optical device. It is approximately spherical in shape, with its outer layers, such as the outermost, white part of the eye and one of its inner layers keeping the eye essentially light tight except on the eye's optic axis. The optical components consist of a first lens that accounts for most of the optical power of the eye and accomplishes most of the focusing of light from the outside world; then an aperture in a diaphragm (the iris—the coloured part of the eye) that controls the amount of light entering the interior of the eye; then another lens that accomplishes the remaining focusing of light into images; and finally a light-sensitive part of the eye (the retina), where the images fall and are processed. The retina makes a connection to the brain via the optic nerve.
+      </p>
+    </wa-details>
+  </div>
+</div>
+<div class="wa-cloak">
+  <wa-tooltip for="auto-rotate">Auto-Rotation</wa-tooltip>
+  <wa-tooltip for="annotations-btn">Annotations</wa-tooltip>
+  <wa-tooltip for="expand-model-btn">Expand / Collapse</wa-tooltip>
+  <wa-tooltip for="full-screen-btn">Full-Screen</wa-tooltip>
+</div>
+<div class="hr-line mt-5 mb-5"></div>
+<div class="footer">
+  <p class="fs-6 fw-bold text-center text-muted">Powered by:</p>
+  <p class="text-center">
+    <a title="Bootstrap" aria-label="More information about Bootstrap" href="https://getbootstrap.com" target="_blank"><img src="https://assets.codepen.io/9400490/Bootstrap.svg" alt="Bootstrap" width="30" height="30">
+    </a>
+    <a title="Fontawesome" aria-label="More information about Fontawesome" href="https://fontawesome.com" target="_blank"><img src="https://assets.codepen.io/9400490/Fontawesome.svg" alt="FontAwesome" width="30" height="30">
+    </a>
+    <a title="Three JS" aria-label="More information about Three JS" href="https://threejs.org" target="_blank"><img src="https://assets.codepen.io/9400490/Three.svg" alt="Three JS" width="30" height="30">
+    </a>
+  </p>
+</div>
+    <script type="module" src="./script.js"></script>
+
+  </body>
+  
+</html>
